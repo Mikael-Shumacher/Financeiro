@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#6D28D9">
+
+    <title>Meu Financeiro</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Overlay Mobile -->
+
+    <div id="overlay"></div>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <div class="logoIcon">
+                💸
+            </div>
+
+            <div>
+
+                <h2>Financeiro</h2>
+
+                <span>Controle Inteligente</span>
+
+            </div>
+
+        </div>
+
+        <nav>
+
+            <button class="menu active" data-page="dashboard">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                Dashboard
+
+            </button>
+
+            <button class="menu" data-page="contas">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                Contas
+
+            </button>
+
+            <button class="menu" data-page="entradas">
+
+                <i class="fa-solid fa-circle-plus"></i>
+
+                Entradas
+
+            </button>
+
+            <button class="menu" data-page="saidas">
+
+                <i class="fa-solid fa-circle-minus"></i>
+
+                Saídas
+
+            </button>
+
+            <button class="menu" data-page="relatorios">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                Relatórios
+
+            </button>
+
+            <button class="menu" data-page="config">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Configurações
+
+            </button>
+
+        </nav>
+
+        <div class="sidebarFooter">
+
+            <small>
+
+                Financeiro v1.0
+
+            </small>
+
+        </div>
+
+    </aside>
+
+    <!-- =========================
+            CONTEÚDO
+    ========================== -->
+
+    <main class="content">
+
+        <!-- =====================
+                HEADER
+        ====================== -->
+
+        <header class="topbar">
+
+            <div class="leftHeader">
+
+                <button id="btnMenu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div>
+
+                    <h1>
+
+                        Meu Financeiro
+
+                    </h1>
+
+                    <span id="mesAtual">
+
+                        Julho 2026
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="rightHeader">
+
+                <div class="saldoTopo">
+
+                    <small>
+
+                        Saldo Atual
+
+                    </small>
+
+                    <strong id="saldoTopo">
+
+                        R$ 0,00
+
+                    </strong>
+
+                </div>
+
+                <button id="toggleTheme">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- =====================
+                DASHBOARD
+        ====================== -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="tituloPagina">
+
+                <div>
+
+                    <h2>
+
+                        Dashboard
+
+                    </h2>
+
+                    <p>
+
+                        Resumo do seu mês financeiro.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CARDS -->
+
+            <div class="cards">
+
+                <div class="card saldo">
+
+                    <div class="icone">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                    </div>
+
+                    <small>
+
+                        Saldo Atual
+
+                    </small>
+
+                    <h2 id="saldo">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+                <div class="card entrada">
+
+                    <div class="icone">
+
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+
+                    </div>
+
+                    <small>
+
+                        Entradas
+
+                    </small>
+
+                    <h2 id="totalEntradas">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+                <div class="card saida">
+
+                    <div class="icone">
+
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+
+                    </div>
+
+                    <small>
+
+                        Saídas
+
+                    </small>
+
+                    <h2 id="totalSaidas">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+                <div class="card previsto">
+
+                    <div class="icone">
+
+                        <i class="fa-solid fa-piggy-bank"></i>
+
+                    </div>
+
+                    <small>
+
+                        Saldo Previsto
+
+                    </small>
+
+                    <h2 id="saldoPrevisto">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+                <div class="card pendentes">
+
+                    <div class="icone">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+                    <small>
+
+                        Pendentes
+
+                    </small>
+
+                    <h2 id="pendentes">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+                <div class="card pagas">
+
+                    <div class="icone">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <small>
+
+                        Pagas
+
+                    </small>
+
+                    <h2 id="pagas">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+                <div class="card vencidas">
+
+                    <div class="icone">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    </div>
+
+                    <small>
+
+                        Vencidas
+
+                    </small>
+
+                    <h2 id="vencidas">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+                <div class="card hoje">
+
+                    <div class="icone">
+
+                        <i class="fa-solid fa-calendar-day"></i>
+
+                    </div>
+
+                    <small>
+
+                        Vencem Hoje
+
+                    </small>
+
+                    <h2 id="hoje">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+            <div class="box">
+
+                <h3>Próximas contas</h3>
+
+                <div id="proximasContas"></div>
+
+            </div>
+            <!-- GRID PRINCIPAL -->
+
+            <div class="dashboardGrid">
+
+                <!-- Próximos vencimentos -->
+
+                <div class="box">
+
+                    <div class="boxHeader">
+
+                        <h3>
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            Próximos Vencimentos
+
+                        </h3>
+
+                    </div>
+
+                    <div id="proximosVencimentos">
+
+                        <div class="empty">
+
+                            Nenhuma conta cadastrada.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Últimas movimentações -->
+
+                <div class="box">
+
+                    <div class="boxHeader">
+
+                        <h3>
+
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+
+                            Últimas Movimentações
+
+                        </h3>
+
+                    </div>
+
+                    <div id="ultimasMovimentacoes">
+
+                        <div class="empty">
+
+                            Nenhuma movimentação.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Área para gráfico -->
+
+            <div class="box">
+
+                <div class="boxHeader">
+
+                    <h3>
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        Evolução Financeira
+
+                    </h3>
+
+                </div>
+
+                <canvas id="graficoFinanceiro"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- A PARTE 2 COMEÇARÁ AQUI -->
+        <!-- ========================================
+            CONTAS MENSAIS
+========================================= -->
+
+        <section id="contas" class="page">
+
+            <div class="pageHeader">
+
+                <div>
+
+                    <h2>
+                        Contas Mensais
+                    </h2>
+
+                    <p>
+                        Gerencie todas as suas contas recorrentes.
+                    </p>
+
+                </div>
+
+                <button class="primaryButton" id="novaConta">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Nova Conta
+
+                </button>
+
+            </div>
+
+            <!-- FILTROS -->
+
+            <div class="filtros">
+
+                <input type="text" id="pesquisaConta" placeholder="Pesquisar conta...">
+
+                <select id="filtroCategoria">
+
+                    <option value="">Todas Categorias</option>
+
+                    <option>Casa</option>
+
+                    <option>Alimentação</option>
+
+                    <option>Transporte</option>
+
+                    <option>Energia</option>
+
+                    <option>Internet</option>
+
+                    <option>Água</option>
+
+                    <option>Telefone</option>
+
+                    <option>Saúde</option>
+
+                    <option>Lazer</option>
+
+                    <option>Outros</option>
+
+                </select>
+
+            </div>
+
+            <!-- FORM -->
+
+            <form id="formConta" class="financeForm">
+
+                <div class="campo">
+
+                    <label>
+
+                        Nome da Conta
+
+                    </label>
+
+                    <input type="text" id="nomeConta" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Valor
+
+                    </label>
+
+                    <input type="number" id="valorConta" step="0.01" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Dia do Vencimento
+
+                    </label>
+
+                    <select id="vencimentoConta">
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Categoria
+
+                    </label>
+
+                    <select id="categoriaConta">
+
+                        <option>Casa</option>
+
+                        <option>Alimentação</option>
+
+                        <option>Transporte</option>
+
+                        <option>Energia</option>
+
+                        <option>Internet</option>
+
+                        <option>Água</option>
+
+                        <option>Telefone</option>
+
+                        <option>Saúde</option>
+
+                        <option>Lazer</option>
+
+                        <option>Outros</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Recorrente
+
+                    </label>
+
+                    <select id="recorrenteConta">
+
+                        <option value="true">
+
+                            Sim
+
+                        </option>
+
+                        <option value="false">
+
+                            Não
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button class="primaryButton">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Salvar Conta
+
+                </button>
+
+            </form>
+
+            <!-- TABELA -->
+
+            <div class="tableContainer">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Conta</th>
+
+                            <th>Categoria</th>
+
+                            <th>Vencimento</th>
+
+                            <th>Valor</th>
+
+                            <th>Status</th>
+
+                            <th>Ações</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="listaContas">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+                ENTRADAS
+========================================= -->
+
+        <section id="entradas" class="page">
+
+            <div class="pageHeader">
+
+                <div>
+
+                    <h2>
+
+                        Entradas
+
+                    </h2>
+
+                    <p>
+
+                        Cadastre seus recebimentos.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form id="formEntrada" class="financeForm">
+
+                <div class="campo">
+
+                    <label>
+
+                        Descrição
+
+                    </label>
+
+                    <input type="text" id="descricaoEntrada" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Valor
+
+                    </label>
+
+                    <input type="number" step="0.01" id="valorEntrada" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Data
+
+                    </label>
+
+                    <input type="date" id="dataEntrada" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Categoria
+
+                    </label>
+
+                    <select id="categoriaEntrada">
+
+                        <option>Salário</option>
+
+                        <option>Freelancer</option>
+
+                        <option>Pix</option>
+
+                        <option>Venda</option>
+
+                        <option>Outros</option>
+
+                    </select>
+
+                </div>
+
+                <button class="primaryButton">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Adicionar Entrada
+
+                </button>
+
+            </form>
+
+            <div class="tableContainer">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Descrição</th>
+
+                            <th>Categoria</th>
+
+                            <th>Data</th>
+
+                            <th>Valor</th>
+
+                            <th></th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="listaEntradas">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+                SAÍDAS
+========================================= -->
+
+        <section id="saidas" class="page">
+
+            <div class="pageHeader">
+
+                <div>
+
+                    <h2>
+
+                        Saídas
+
+                    </h2>
+
+                    <p>
+
+                        Despesas avulsas que não são contas recorrentes.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form id="formSaida" class="financeForm">
+
+                <div class="campo">
+
+                    <label>
+
+                        Descrição
+
+                    </label>
+
+                    <input type="text" id="descricaoSaida" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Valor
+
+                    </label>
+
+                    <input type="number" step="0.01" id="valorSaida" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Data
+
+                    </label>
+
+                    <input type="date" id="dataSaida" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>
+
+                        Categoria
+
+                    </label>
+
+                    <select id="categoriaSaida">
+
+                        <option>Mercado</option>
+
+                        <option>Combustível</option>
+
+                        <option>Lazer</option>
+
+                        <option>Viagem</option>
+
+                        <option>Outros</option>
+
+                    </select>
+
+                </div>
+
+                <button class="primaryButton">
+
+                    <i class="fa-solid fa-minus"></i>
+
+                    Adicionar Saída
+
+                </button>
+
+            </form>
+
+            <div class="tableContainer">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Descrição</th>
+
+                            <th>Categoria</th>
+
+                            <th>Data</th>
+
+                            <th>Valor</th>
+
+                            <th></th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="listaSaidas">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- PARTE 3 COMEÇA AQUI -->
+        <!-- ==========================================
+                RELATÓRIOS
+=========================================== -->
+
+        <section id="relatorios" class="page">
+
+            <div class="pageHeader">
+
+                <div>
+
+                    <h2>Relatórios</h2>
+
+                    <p>Acompanhe sua evolução financeira.</p>
+
+                </div>
+
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <small>Total Recebido</small>
+
+                    <h2 id="relTotalEntradas">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+                <div class="card">
+
+                    <small>Total Gasto</small>
+
+                    <h2 id="relTotalSaidas">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+                <div class="card">
+
+                    <small>Economizado</small>
+
+                    <h2 id="relEconomia">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="box">
+
+                <div class="boxHeader">
+
+                    <h3>
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        Despesas por Categoria
+
+                    </h3>
+
+                </div>
+
+                <canvas id="graficoCategorias"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+            CONFIGURAÇÕES
+=========================================== -->
+
+        <section id="config" class="page">
+
+            <div class="pageHeader">
+
+                <div>
+
+                    <h2>
+
+                        Configurações
+
+                    </h2>
+
+                    <p>
+
+                        Personalize seu aplicativo.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="configGrid">
+
+                <div class="configCard">
+
+                    <h3>
+
+                        Aparência
+
+                    </h3>
+
+                    <select id="temaSistema">
+
+                        <option value="auto">
+
+                            Automático
+
+                        </option>
+
+                        <option value="light">
+
+                            Claro
+
+                        </option>
+
+                        <option value="dark">
+
+                            Escuro
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="configCard">
+
+                    <h3>
+
+                        Backup
+
+                    </h3>
+
+                    <button class="primaryButton" onclick="exportarBackup()">
+
+                        Exportar Backup
+
+                    </button>
+
+                    <br><br>
+
+                    <input type="file" id="importBackup">
+
+                </div>
+
+                <div class="configCard">
+
+                    <h3>
+
+                        Banco de Dados
+
+                    </h3>
+
+                    <button class="dangerButton" onclick="resetarBanco()">
+
+                        Apagar Todos os Dados
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+                MODAL CONTA
+=========================================== -->
+
+        <div class="modal" id="modalConta">
+
+            <div class="modalContent">
+
+                <div class="modalHeader">
+
+                    <h2>
+
+                        Editar Conta
+
+                    </h2>
+
+                    <button class="closeModal">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+                <div class="modalBody" id="modalContaBody">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+            MODAL HISTÓRICO
+=========================================== -->
+
+        <div class="modal" id="modalHistorico">
+
+            <div class="modalContent">
+
+                <div class="modalHeader">
+
+                    <h2>
+
+                        Histórico
+
+                    </h2>
+
+                    <button class="closeModal">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+                <div id="historicoConta">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+                TOAST
+=========================================== -->
+
+        <div id="toast"></div>
+
+        <!-- ==========================================
+            LOADING
+=========================================== -->
+
+        <div id="loading">
+
+            <div class="loader">
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+            MENU MOBILE
+=========================================== -->
+
+        <nav class="bottomNav">
+
+            <button class="menu active" data-page="dashboard">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>
+
+                    Início
+
+                </span>
+
+            </button>
+
+            <button class="menu" data-page="contas">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <span>
+
+                    Contas
+
+                </span>
+
+            </button>
+
+            <button class="menu" data-page="entradas">
+
+                <i class="fa-solid fa-circle-plus"></i>
+
+                <span>
+
+                    Entradas
+
+                </span>
+
+            </button>
+
+            <button class="menu" data-page="saidas">
+
+                <i class="fa-solid fa-circle-minus"></i>
+
+                <span>
+
+                    Saídas
+
+                </span>
+
+            </button>
+
+        </nav>
+
+        <!-- ==========================================
+            SCRIPTS
+=========================================== -->
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="js/app.js"></script>
+
+    </main>
+
+</body>
+
+</html>
